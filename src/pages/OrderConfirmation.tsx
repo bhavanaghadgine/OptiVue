@@ -1,0 +1,5 @@
+import { Link,useParams } from 'react-router-dom';
+import { Check,ArrowRight } from 'lucide-react';
+import { useApp } from '@/context/AppContext';
+import { money } from '@/lib/utils';
+export default function OrderConfirmation(){const {id}=useParams();const {orders,user}=useApp();const order=orders.find(o=>o.id===id&&o.userId===user?.id);return <div className="container-wide py-20 text-center min-h-[65vh]"><span className="inline-flex p-5 bg-primary/10 rounded-full text-primary"><Check size={34}/></span><h1 className="section-title mt-6">{order?'Your demo order is saved.':'Order unavailable.'}</h1><p className="text-subtle mt-4">{order?`Reference ${order.id} · Demo total ${money(order.total)}`:'Sign in with the customer account that placed this order.'}</p><p className="text-sm text-subtle mt-3">No payment was collected. No physical items will be shipped.</p>{order&&<Link className="btn-primary mt-8" to="/customer/dashboard/my-orders">View your demo orders <ArrowRight size={18}/></Link>}<Link className="btn-secondary mt-8 ml-3" to="/catalogue">Continue exploring</Link></div>;}

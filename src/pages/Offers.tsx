@@ -1,0 +1,5 @@
+import { Link } from 'react-router-dom';
+import { Tag,ArrowUpRight } from 'lucide-react';
+import { useApp } from '@/context/AppContext';
+import ProductCard from '@/components/features/ProductCard';
+export default function Offers(){const {products}=useApp();return <div className="container-wide section-space"><div className="bg-cream p-8 md:p-14 rounded-xl"><Tag className="text-primary" size={28}/><p className="eyebrow mt-6 mb-4">A FRESH VIEW, FOR LESS</p><h1 className="section-title">Thoughtful style.<br/><span className="italic">A little extra value.</span></h1><p className="text-subtle text-sm mt-5">Selected collection savings are already reflected in demo prices.<br/>No coupon required. No real purchase or promotion is available.</p><Link to="/catalogue" className="btn-secondary mt-6">Shop the collection <ArrowUpRight size={17}/></Link></div><h2 className="text-2xl font-editorial mt-12 mb-7">Selected demo offers.</h2><div className="grid grid-cols-2 lg:grid-cols-4 gap-6">{products.filter(p=>p.oldPrice).map(p=><ProductCard key={p.id} product={p}/>)}</div></div>;}

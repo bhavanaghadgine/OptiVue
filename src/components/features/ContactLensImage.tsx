@@ -1,0 +1,2 @@
+import { Circle } from 'lucide-react';
+export default function ContactLensImage(){return <div className="w-full h-full min-h-40 bg-cream flex flex-col items-center justify-center text-primary"><div className="flex -space-x-3"><Circle size={74} strokeWidth={0.7}/><Circle size={74} strokeWidth={0.7}/></div><span className="text-[10px] tracking-[.2em] mt-4">CONTACT LENSES</span><span className="text-[9px] text-subtle mt-1">Illustration · Demo product</span></div>;}

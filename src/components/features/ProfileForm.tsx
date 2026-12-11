@@ -1,0 +1,9 @@
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { toast } from 'sonner';
+import { UserRound } from 'lucide-react';
+import { useApp } from '@/context/AppContext';
+import { profileSchema } from '@/lib/validations';
+import { ROLE_NAMES } from '@/constants/roles';
+interface ProfileValues{name:string;email:string;phone?:string}
+export default function ProfileForm(){const {user,setUser,setAccounts}=useApp();const {register,handleSubmit,formState:{errors}}=useForm<ProfileValues>({resolver:zodResolver(profileSchema),defaultValues:{name:user?.name,email:user?.email,phone:user?.phone||''}});const save=(v:ProfileValues)=>{if(!user)return;setUser({...user,...v});setAccounts(a=>a.map(x=>x.id===user.id?{...x,...v}:x));toast.success('Demo profile updated.');};return <div className="grid lg:grid-cols-[.6fr_1.4fr] gap-6"><aside className="panel text-center self-start"><div className="w-24 h-24 bg-primary/10 rounded-full text-primary flex items-center justify-center mx-auto"><UserRound size={44} strokeWidth={1.5}/></div><h2 className="text-xl font-semibold mt-5">{user?.name}</h2><p className="text-sm text-subtle mt-2">{user&&ROLE_NAMES[user.role]}</p><span className="badge mt-5">Demo account</span></aside><form className="panel space-y-6" onSubmit={handleSubmit(save)}><div><h2 className="text-xl font-semibold">Personal details</h2><p className="text-sm text-subtle mt-2">Use fictional details in this browser-only demo.</p></div>{([{key:'name',label:'Full name'},{key:'email',label:'Email address'},{key:'phone',label:'Phone number'}] as const).map(f=><div className="field" key={f.key}><label htmlFor={'profile-'+f.key}>{f.label}</label><input id={'profile-'+f.key} type={f.key==='email'?'email':'text'} {...register(f.key)}/>{errors[f.key]&&<p className="text-danger text-xs">! {errors[f.key]?.message}</p>}</div>)}<button className="btn-primary">Save profile</button></form></div>;}
